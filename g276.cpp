@@ -26,11 +26,11 @@ int main(){
     	}
     }
     for(int i3=0;i3<k;i3++){
-	    	cin>>r>>c>>s>>t;
-	    	b[i3][0]=r;
-	    	b[i3][1]=c;
-	    	b[i3][2]=s;
-	    	b[i3][3]=t;
+    	cin>>r>>c>>s>>t;
+    	b[i3][0]=r;
+    	b[i3][1]=c;
+    	b[i3][2]=s;
+    	b[i3][3]=t;
 	}	    
 	int k2=k;
 	int k3[k];
@@ -39,19 +39,15 @@ int main(){
 	}
     while(k!=0){
     	for(int i=0;i<k2;i++){
-    		int r2=b[i][0];
-    		int c2=b[i][1];
-    		int s2=b[i][2];
-    		int t2=b[i][3];
     		if(k3[i]==0){
     			continue;
     		}
-    		a[r2][c2]++;
-   			b[i][0]=b[i][0]+b[i][2];
-   			b[i][1]=b[i][1]+b[i][3];
-    		if(b[i][0]<=0&&b[i][0]>=n&&b[i][1]<=0&&b[i][1]>=m){
-	    		if(a[b[i][0]][b[i][1]]>0){
-	    			a[b[i][0]][b[i][1]]=0;
+    		a[b[i][0]][b[i][1]]++;
+   			int walk_x=b[i][0]+b[i][2];
+   			int walk_y=b[i][1]+b[i][3];
+    		if(walk_x>=0&&walk_x<n&&walk_y>=0&&walk_y<m){
+	    		if(a[walk_x][walk_y]>0){
+	    			a[walk_x][walk_y]=0;
 	    			k--;
 	    			k3[i]=0;
 	    		}
@@ -60,6 +56,8 @@ int main(){
     			k--;
     			k3[i]=0;
     		}
+    		b[i][0]=walk_x;
+    		b[i][1]=walk_y;
 		}
 	}
 	int d=0;
